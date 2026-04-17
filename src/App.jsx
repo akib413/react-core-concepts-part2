@@ -3,6 +3,7 @@ import Batsman from './Batsman'
 import Users from './Users'
 import Friends from './Friends'
 import Posts from './Posts'
+import Comments from './Comments'
 import './App.css'
 import { Suspense } from 'react'
 
@@ -18,11 +19,18 @@ const fetchPosts = async () => {
   return res.json()
 }
 
+const fetchComments = async () => {
+  const res = await fetch('https://jsonplaceholder.typicode.com/comments')
+  return res.json()
+}
+
 function App() {
 
   const friendsPromise = fetchFriends()
 
   const postsPromise = fetchPosts()
+
+  const commentsPromise = fetchComments()
 
   function handleClick() {
     alert('I am clicked')
@@ -40,6 +48,10 @@ function App() {
   return (
     <>
       <h1>Vite + React</h1>
+
+      <Suspense fallback = {<h3>Comments are loading...</h3>}>
+        <Comments commentsPromise = {commentsPromise}></Comments>
+      </Suspense>
 
       <Suspense fallback = {<h4>Posts are coming...</h4>}>
         <Posts postsPromise = {postsPromise}></Posts>
